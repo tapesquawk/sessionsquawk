@@ -9,6 +9,15 @@ hours out loud, so your eyes can stay on the chart.
 
 That is the whole thing. Click **Turn the sound on** and leave the tab open.
 
+**Or install it as an app.** In Chrome, Brave or Edge, open the page and look for the install
+icon at the right-hand end of the address bar, or use the menu: **More tools -> Create
+shortcut...**, and tick **Open as window**. You get it in its own window with a taskbar icon
+and no address bar. On an iPhone or iPad, **Share -> Add to Home Screen**.
+
+A window you can see is the setup to aim for. Browsers slow down tabs that are hidden or
+minimised, and although the page plays a silent tone to push back on that, a visible window is
+the one that never misses a call.
+
 **Or keep it on your own computer:** download `sessionsquawk.html` from
 [Releases](https://github.com/tapesquawk/sessionsquawk/releases/latest) and double-click it.
 It works with no internet at all.
@@ -25,8 +34,13 @@ It works with no internet at all.
 ### What it does not do
 
 It reads no account, places no order, and sends nothing anywhere. There is no sign-up, no
-account and nothing to unlock. The page loads nothing from the internet: the fonts are inside
-the file. Save it and it still works offline.
+account and nothing to unlock. The page loads nothing from the internet: the fonts and the icon
+are inside the file. Save it and it still works offline.
+
+Installing it asks for one more small file, `manifest.webmanifest`, which is what tells your
+browser the name and icon to use. It sits next to the page on this site, the icons are inside
+it, and it is the last request the page makes. A copy saved on your own computer does not ask
+for it at all.
 
 It stays quiet from Friday 5:00 PM New York until Sunday 6:00 PM, because the futures week is shut.
 
