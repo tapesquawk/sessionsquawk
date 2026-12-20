@@ -1,0 +1,39 @@
+# Makes a GitHub Release every time the page changes on main.
+# The Release holds a copy named sessionsquawk.html, and GitHub counts every
+# download of it. That is where the install counter gets its numbers.
+# The page itself is not changed by this.
+
+name: Release
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'index.html'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: release
+  cancel-in-progress: false
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Get the files
+        run: git clone --depth 1 "https://github.com/${GITHUB_REPOSITORY}.git" .
+
+      - name: Make the release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          cp index.html sessionsquawk.html
+          ver=$(grep -m1 -oP 'SessionSquawk \K[0-9]+\.[0-9]+' index.html || echo "1.0")
+          gh release create "build-${GITHUB_RUN_NUMBER}" sessionsquawk.html \
+            --title "SessionSquawk $ver" \
+            --notes "Made automatically from index.html on main. Open the page at the link in the README, or download sessionsquawk.html and open it from your own computer." \
+            --latest
